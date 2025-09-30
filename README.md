@@ -75,20 +75,16 @@ pnpm tsx src/server.ts
 
 Example Codex MCP config block:
 
-```json
-{
-  "servers": {
-    "fortinet-docs-mcp": {
-      "transport": {
-        "type": "stdio",
-        "command": "pnpm",
-        "args": ["tsx", "src/server.ts"],
-        "env": {}
-      },
-      "enabled": true
-    }
-  }
-}
+```toml
+[servers.fortinet-docs-mcp]
+enabled = true
+
+[servers.fortinet-docs-mcp.transport]
+type = "stdio"
+command = "pnpm"
+args = ["tsx", "src/server.ts"]
+# Add environment variables here if needed, e.g.:
+# env = { "OPENAI_API_KEY" = "..." }
 ```
 
 ## MCP Server – Data Flow
